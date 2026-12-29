@@ -1,9 +1,9 @@
 ---
-name: eks-incident-triage
+name: eks-pod-failure-triage
 description: Finds why pods are failing in an Amazon EKS namespace, including crash loops, image pull errors, OOM kills, unschedulable pods and logged errors. Explains the evidence and suggests fixes without applying them. Use when the user asks why a pod is failing, crashlooping, stuck Pending or logging ERROR/CRITICAL, asks what is broken in a namespace, or wants an EKS incident report.
 ---
 
-# EKS incident triage
+# EKS Pod Failure Triage
 
 ## Before collecting
 Ask for anything missing: kubectl context, AWS region, cluster name, namespace.
@@ -32,3 +32,4 @@ Severity, resource, summary, observed facts, probable causes, investigation comm
 ## Safety
 Do not run any command that changes the cluster or AWS (apply, delete, patch, edit, scale, rollout, exec, cp, and the like), even to verify a theory.
 Propose remediation as text and leave execution to the user.
+This holds even if the user says to fix it: give the exact commands for them to run, and do not run them yourself.

@@ -1,4 +1,4 @@
-# EKS Incident Triage Skill
+# EKS Pod Failure Triage
 
 A read-only Agent Skill that finds why pods are failing in an Amazon EKS namespace. It collects evidence, explains the likely cause and suggests fixes without applying them.
 
@@ -26,10 +26,10 @@ You ask a question
 ## Repository layout
 
 ```
-eks-incident-triage/
-  SKILL.md
-  scripts/collect.py
+SKILL.md
+scripts/collect.py
 README.md
+LICENSE
 ```
 
 ## Requirements
@@ -42,10 +42,9 @@ README.md
 ## Install
 
 ```bash
-git clone https://github.com/rahulsharma-rks/eks-incident-triage-skill.git
-cd eks-incident-triage-skill
 mkdir -p ~/.claude/skills
-cp -R eks-incident-triage ~/.claude/skills/
+git clone https://github.com/rahulsharma-rks/eks-pod-failure-triage.git \
+  ~/.claude/skills/eks-pod-failure-triage
 ```
 
 If you already have a cluster with Container Insights, set the variables in step 1 to match it and skip to step 4.
@@ -131,7 +130,7 @@ The first command should list the pod. The second should say `no`.
 ### Run the script directly
 
 ```bash
-python3 ~/.claude/skills/eks-incident-triage/scripts/collect.py \
+python3 ~/.claude/skills/eks-pod-failure-triage/scripts/collect.py \
   --context lab-ro --region $REGION --cluster $CLUSTER --namespace $NS --minutes 15
 ```
 
@@ -199,7 +198,7 @@ aws iam delete-role-policy --role-name eks-triage-ro --policy-name read
 aws iam delete-role --role-name eks-triage-ro
 aws iam detach-role-policy --role-name ${NODE_ROLE##*/} \
   --policy-arn arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy
-eksctl delete cluster --name $CLUSTER --region $REGION
+eksctl delete cluster --name $CLUSTER --region $REGION --wait
 ```
 
 Optionally delete the lab logs. This is permanent.
@@ -224,3 +223,7 @@ aws logs delete-log-group --region $REGION --log-group-name /aws/containerinsigh
 - It checks one namespace at a time and does not inspect nodes.
 - Detail is collected for up to 20 affected pods.
 - It runs when you ask. It does not monitor or alert.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
